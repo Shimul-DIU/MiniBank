@@ -1,14 +1,13 @@
 
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-import dotenv from 'dotenv';
-
-dotenv.config();
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+const morgan = require("morgan");
+require("dotenv").config();
+const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
-
 // Middleware
 app.use(cors({
   origin: process.env.CLIENT_URL
@@ -17,6 +16,10 @@ app.use(cors({
 app.use(helmet());
 app.use(morgan('dev'));
 app.use(express.json());
+
+connectDB();
+
+app.use("/api/auth", authRoutes);
 
 // Home Route
 app.get('/', (req, res) => {
