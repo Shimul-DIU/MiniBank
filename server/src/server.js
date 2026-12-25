@@ -6,6 +6,7 @@ const morgan = require("morgan");
 require("dotenv").config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 // Middleware
@@ -21,6 +22,7 @@ connectDB();
 
 app.use("/api/auth", authRoutes);
 
+app.use("/api/users", userRoutes);
 // Home Route
 app.get('/', (req, res) => {
   res.status(200).json({
